@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IbadanExpo</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+
+    <style>
+      .custom-nav {
+        background: #161a3c;
+        border-bottom: 1px solid #333fa4;
+        font-weight: 500;
+      }
+
+      .custom-nav .nav-link {
+        color: white !important;
+        transition: color 0.3s ease;
+      }
+      .custom-nav .nav-link:hover {
+        color: #feb20f !important;
+      }
+
+      .btn-yellow {
+        background-color: rgb(254, 178, 15);
+        color: white;
+        border: none;
+        font-weight: bold;
+      }
+      .btn-yellow:hover {
+        background-color: #e69e05; /* Darker yellow */
+        color: white;
+      }
+
+      .btn-yellowgrad {
+        background-image: linear-gradient(180deg, #ffcf69 0%, #feb20f 100%);
+        color: black;
+        border: none;
+        font-weight: bold;
+      }
+
+      .for-colour {
+        background-color: #161a3c;
+
+        background-image:
+          linear-gradient(rgba(51, 63, 164, 0.3) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(51, 63, 164, 0.3) 1px, transparent 1px);
+        background-size: 50px 50px;
+      }
+
+      .hero-section {
+        color: white;
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+      }
+
+      .hero-section {
+        color: white;
+        padding: 100px 0;
+      }
+
+      .display-main {
+        font-size: clamp(
+          2.5rem,
+          8vw,
+          4.5rem
+        ); /* Makes text huge but responsive */
+        color: white;
+        margin-bottom: 1.5rem;
+      }
+
+      .lead {
+        font-size: 1.25rem;
+        color: #d1d5db;
+      }
+
+      .video-wrapper {
+        border: 2px solid #feb20f;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 0 40px rgba(253, 186, 3, 0.9); /* The "Glow" effect */
+      }
+
+      .PageAnimation {
+        overflow: hidden;
+        width: 100%;
+        position: relative; /* needed for absolute copy */
+        display: block;
+        background-color: transparent;
+        padding: 20px 0;
+        height: 80px; /* give it an explicit height */
+        background-size: 50px 50px;
+      }
+
+      .Animate {
+        animation: LetsGo 20s linear infinite;
+        white-space: nowrap;
+        display: inline-block;
+        color: rgba(255, 255, 255, 0.3);
+        flex-shrink: 0;
+        text-transform: uppercase;
+      }
+
+      .AnimateCopy {
+        animation: LetsGo2 20s linear infinite;
+        position: absolute;
+        top: 18px;
+        left: 40px;
+        white-space: nowrap;
+        display: inline-block;
+        color: rgba(255, 255, 255, 0.3);
+        flex-shrink: 0;
+        transform: translateX(100%) translateZ(0);
+        text-transform: uppercase;
+      }
+
+      @keyframes LetsGo {
+        0% {
+          transform: translateX(0);
+        }
+
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      @keyframes LetsGo2 {
+        0% {
+          transform: translateX(100%);
+        }
+
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      .skyline-wrapper {
+        margin-top: -80px; /* Pulls the skyline UP to overlap the moving text */
+        position: relative;
+        z-index: 5; /* Ensures it stays on top of the text */
+        pointer-events: none; /* Allows clicks to pass through to buttons if needed */
+      }
+
+      .skyline-wrapper img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .text-yellow {
+        color: #feb20f; /* Using your branding yellow */
+      }
+
+      .about-section h2 {
+        line-height: 1.1;
+      }
+
+      .about-section p {
+        color: #333; /* Darker grey for better readability on white */
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+
+      /* Speaker Section Styles */
+      .speaker-card {
+        border: 1px solid #eee;
+        padding: 20px;
+        border-radius: 15px;
+        background: white;
+        transition: 0.3s;
+      }
+      .speaker-card:hover {
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+      .speaker-img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 15px;
+        border: 3px solid #feb20f;
+      }
+
+      .sponsor-logo {
+        max-width: 150px;
+        filter: grayscale(100%);
+        opacity: 0.6;
+        transition: 0.3s;
+      }
+      .sponsor-logo:hover {
+        filter: grayscale(0%);
+        opacity: 1;
+      }
+
+      .venue-section {
+        background: #f8f9fa;
+        border-radius: 30px 30px 0 0;
+      }
+
+      .bg-basic {
+        background-color: #00a859;
+      }
+      .bg-vip {
+        background-color: #2b4ec1;
+      }
+      .bg-vvip {
+        background-color: #feb20f;
+      }
+
+      /* Testimonial Cards */
+      .testimonial-card {
+        background: #1e244d;
+        border-radius: 20px;
+        padding: 30px;
+        height: 100%;
+      }
+      .testimonial-text {
+        font-style: italic;
+        font-size: 0.95rem;
+        color: #d1d5db;
+      }
+
+      /* Awards Section */
+      .award-circle {
+        background: radial-gradient(
+          circle,
+          rgba(254, 178, 15, 0.2) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+      }
+
+      .text-yellow {
+        color: #feb20f;
+      }
+      .bg-yellow {
+        background-color: #feb20f;
+      }
+
+      /* For the ticket section buttons */
+      .btn-yellow {
+        background-color: #feb20f;
+        color: black;
+        font-weight: bold;
+        border: none;
+      }
+
+      .btn-yellow:hover {
+        background-color: #e69e05;
+      }
+
+      /* Specific button in the Elon Musk section */
+      .btn-dark {
+        background-image: linear-gradient(180deg, #444, #111);
+        border: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg custom-nav" data-bs-theme="dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <img
+            src="https://ibadantechexpo.com/wp-content/uploads/2025/03/IBT-Lg-4.png"
+            alt="Bootstrap"
+            height="54"
+          />
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNavDropdown"
+          aria-controls="navbarNavDropdown"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Venue</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#">Speakers</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Sponsors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Awards</a>
+            </li>
+          </ul>
+
+          <form class="d-flex" role="button">
+            <button class="btn btn-yellow" type="button">
+              Become A Sponsor
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+    <div class="for-colour">
+      <section class="hero-section text-center">
+        <div class="container">
+          <div class="py-5 my-5">
+            <h1 class="display-main fw-bold">Ibadan Tech Expo 2026</h1>
+            <div class="col-lg-6 mx-auto">
+              <p class="lead mb-4">
+                Join the largest gathering of tech enthusiasts, innovators, and
+                industry leaders in the heart of Ibadan. Let's shape the future
+                together.
+              </p>
+              <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                <button
+                  type="button"
+                  class="btn btn-yellowgrad btn-lg px-4 gap-3"
+                >
+                  Become A Sponsor
+                </button>
+                <button type="button" class="btn btn-yellow btn-lg px-4">
+                  Buy Tickets
+                </button>
+              </div>
+
+              <div class="container mt-5">
+                <div class="row justify-content-center">
+                  <div class="col-lg-10">
+                    <div class="ratio ratio-16x9 video-wrapper shadow-lg">
+                      <iframe
+                        src="https://www.youtube.com/embed/G_y32T_KyFg?si=-chZComqMobN645P"
+                        title="Ibadan Tech Expo Video"
+                        allowfullscreen
+                      >
+                      </iframe>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div
+        style="background-color: transparent; padding: 20px 0; overflow: hidden"
+      >
+        <div class="PageAnimation">
+          <h1 class="display-4 fw-bolder Animate">
+            IBADAN TECH EXPO 2026 | IBADAN TECH EXPO 2026
+          </h1>
+          <h1 class="display-4 fw-bolder AnimateCopy">
+            IBADAN TECH EXPO 2026 | IBADAN TECH EXPO 2026
+          </h1>
+        </div>
+      </div>
+
+      <div class="skyline-wrapper">
+        <img
+          src="https://ibadantechexpo.com/wp-content/uploads/2025/03/Group-259-1.png"
+          class="img-fluid w-100"
+          alt="Ibadan Skyline"
+        />
+      </div>
+    </div>
+    <section class="about-section py-5 bg-white">
+      <div class="container py-lg-5">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <h2 class="fw-bold display-4 text-dark">
+              What is <br />
+              <span class="text-yellow">Ibadan Tech Expo!?</span>
+            </h2>
+          </div>
+
+          <div class="col-lg-6">
+            <p class="mb-4">
+              <strong>Ibadan Tech Expo</strong> is an annual conference where
+              innovation meets opportunity! We are thrilled to announce the
+              return of this landmark event. Ibadan Tech Expo has quickly
+              established itself as the premier tech gathering in the region.
+            </p>
+            <p>
+              Bringing together the most audacious thinkers, innovators and
+              investors in Oyo State tech ecosystem, from edutech to fintech,
+              e-commerce, renewable energy, tech policy, AI, telecommunications,
+              cloud computing and more.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-white text-center">
+      <div class="container">
+        <h2 class="fw-bold mb-5 display-5 text-dark">Meet Our Speakers</h2>
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <div class="speaker-card">
+              <img
+                src="https://via.placeholder.com/150"
+                class="speaker-img"
+                alt="Speaker"
+              />
+              <h5 class="fw-bold mb-0">Seun Onigbinde</h5>
+              <p class="text-muted small">Director, BudgIT</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="speaker-card">
+              <img
+                src="https://via.placeholder.com/150"
+                class="speaker-img"
+                alt="Speaker"
+              />
+              <h5 class="fw-bold mb-0">Akin Alabi</h5>
+              <p class="text-muted small">Keynote Speaker</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="speaker-card">
+              <img
+                src="https://via.placeholder.com/150"
+                class="speaker-img"
+                alt="Speaker"
+              />
+              <h5 class="fw-bold mb-0">Claire Lavielle</h5>
+              <p class="text-muted small">French Embassy</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="speaker-card">
+              <img
+                src="https://via.placeholder.com/150"
+                class="speaker-img"
+                alt="Speaker"
+              />
+              <h5 class="fw-bold mb-0">Joseph Adeyinka</h5>
+              <p class="text-muted small">UI/UX Mentor</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-light border-top">
+      <div class="container text-center">
+        <p class="text-muted fw-bold mb-4">OUR PROUD SPONSORS</p>
+        <div
+          class="d-flex flex-wrap justify-content-center align-items-center gap-5"
+        >
+          <img
+            src="https://via.placeholder.com/120x60?text=MTN"
+            class="sponsor-logo"
+            alt="MTN"
+          />
+          <img
+            src="https://via.placeholder.com/120x60?text=Moniepoint"
+            class="sponsor-logo"
+            alt="Moniepoint"
+          />
+          <img
+            src="https://via.placeholder.com/120x60?text=Cardify"
+            class="sponsor-logo"
+            alt="Cardify"
+          />
+          <img
+            src="https://via.placeholder.com/120x60?text=Google"
+            class="sponsor-logo"
+            alt="Google"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="venue-section py-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h2 class="fw-bold display-5 mb-4">Venue & Time</h2>
+            <div class="d-flex align-items-start mb-3">
+              <div class="bg-yellow p-3 rounded-3 me-3 text-white">📍</div>
+              <div>
+                <h5 class="fw-bold mb-0">International Conference Centre</h5>
+                <p class="text-muted">University of Ibadan, Second Gate</p>
+              </div>
+            </div>
+            <div class="d-flex align-items-start">
+              <div class="bg-yellow p-3 rounded-3 me-3 text-white">⏰</div>
+              <div>
+                <h5 class="fw-bold mb-0">Saturday, 25th Oct 2025</h5>
+                <p class="text-muted">9:00 AM Prompt</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <img
+              src="https://via.placeholder.com/600x400"
+              class="img-fluid rounded-4 shadow"
+              alt="Venue"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="mb-5">
+          <h2 class="fw-bold display-5 text-dark">Event Tickets</h2>
+          <p class="text-muted col-lg-6">
+            Secure your preferred ticket now and immerse yourself in the world
+            of tech innovation, networking with industry experts, and the chance
+            to win exciting tech gadgets.
+          </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-4">
+            <div
+              class="p-4 rounded-4 text-white position-relative"
+              style="background-color: #00a859"
+            >
+              <h4 class="fw-bold">Mark Zuckerberg<br />Basic Ticket</h4>
+              <h2 class="display-4 fw-bold my-4">₦2,500</h2>
+              <button class="btn btn-yellow w-100 py-2 mb-4">
+                BUY TICKETS
+              </button>
+              <p class="small border-top pt-3">
+                This ticket only guarantees you a seat and entry into the
+                general area of the main hall.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div
+              class="p-4 rounded-4 text-white shadow-lg"
+              style="background-color: #2b50d8"
+            >
+              <h4 class="fw-bold">Bill Gate<br />VIP Ticket</h4>
+              <h2 class="display-4 fw-bold my-4">₦25,000</h2>
+              <button class="btn btn-yellow w-100 py-2 mb-4">
+                BUY TICKETS
+              </button>
+              <ul class="list-unstyled small border-top pt-3">
+                <li class="mb-2">
+                  ✓ This ticket gets you a good view front seat.
+                </li>
+                <li class="mb-2">
+                  ✓ Access to discussions and networking with speakers.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div
+              class="p-4 rounded-4 text-dark"
+              style="background-color: #feb20f"
+            >
+              <h4 class="fw-bold">Elon Musk<br />VVIP Ticket</h4>
+              <h2 class="display-4 fw-bold my-4">₦250,000</h2>
+              <button class="btn btn-dark w-100 py-2 mb-4 text-white">
+                BUY TICKETS
+              </button>
+              <ul class="list-unstyled small border-top pt-3">
+                <li class="mb-2">
+                  ✓ The Elon Musk gets you a reserved branded VIP table for 6.
+                </li>
+                <li class="mb-2">✓ Priority entry (No queue)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 text-white" style="background-color: #161a3c">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <p class="text-yellow fw-bold small mb-2">AWARDS</p>
+            <h2 class="display-4 fw-bold mb-4">
+              The Ibadan<br />Tech Awards 2025
+            </h2>
+            <p class="mb-4">
+              Vote for your favourite tech company in Oyo state
+            </p>
+            <button class="btn btn-yellow px-5 py-3">VOTE NOW</button>
+          </div>
+          <div class="col-lg-6 text-center">
+            <img
+              src="YOUR_AWARD_TROPHY_IMAGE_URL"
+              class="img-fluid rounded-circle shadow-lg"
+              alt="Award Trophy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 text-white" style="background: #11142d">
+      <div class="container">
+        <p class="text-yellow fw-bold mb-2">TESTIMONIALS</p>
+        <h2 class="display-4 fw-bold mb-5">What People Have Said</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="testimonial-card">
+              <p class="testimonial-text">
+                "Ibadan Tech Expo is a powerful platform for business growth
+                beyond just technology."
+              </p>
+              <div class="d-flex align-items-center mt-4">
+                <div
+                  class="bg-secondary rounded-circle me-3"
+                  style="width: 50px; height: 50px"
+                ></div>
+                <div>
+                  <h6 class="mb-0">Sam Aiyesoro</h6>
+                  <small class="text-yellow">Wiseki Technologies</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div
+          class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3"
+        >
+          <h2 class="fw-bold display-5">Why Sponsor?</h2>
+          <button class="btn btn-primary btn-lg rounded-pill px-4">
+            DOWNLOAD OUR SPONSORSHIP PROPOSAL
+          </button>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-3">
+            <div
+              class="p-4 h-100 text-white rounded-3"
+              style="background-color: #1e254d"
+            >
+              <h5 class="fw-bold mb-3">Networking with Industry Leaders</h5>
+              <p class="small opacity-75">
+                Connect with top tech professionals, entrepreneurs, and
+                innovators in Oyo State.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div
+              class="p-4 h-100 text-white rounded-3"
+              style="background-color: #1e254d"
+            >
+              <h5 class="fw-bold mb-3">Cutting-Edge Insights & Trends</h5>
+              <p class="small opacity-75">
+                Gain firsthand knowledge of digital transformation strategies
+                from expert speakers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-5 text-white" style="background-color: #0b1129">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <img
+              src="https://ibadantechexpo.com/wp-content/uploads/2025/03/IBT-Lg-4.png"
+              height="80"
+              class="mb-4"
+            />
+          </div>
+          <div class="col-lg-6">
+            <h5 class="fw-bold mb-4">Talk to the Organizers</h5>
+            <p class="mb-2">Call/WhatsApp: 07062380867</p>
+            <p class="mb-4">ibadantechexpo@gmail.com</p>
+            <button class="btn btn-yellow px-4 py-2">
+              SEND DIRECT MESSAGE
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
